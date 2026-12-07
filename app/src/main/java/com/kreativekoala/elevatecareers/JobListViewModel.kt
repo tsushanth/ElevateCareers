@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job as CoroutineJob
 
 data class JobListUiState(
     val jobs: List<Job> = emptyList(),
@@ -32,6 +33,9 @@ class JobListViewModel(
 
     private val _uiState = MutableStateFlow(JobListUiState())
     val uiState: StateFlow<JobListUiState> = _uiState.asStateFlow()
+
+    private var loadJob: CoroutineJob? = null
+    private val searchDebouncer = SearchDebouncer(viewModelScope) { loadJobs() }
 
     companion object {
         private const val TAG = "JobListViewModel"
@@ -74,7 +78,9 @@ class JobListViewModel(
      * Load jobs with optional personalization
      */
     fun loadJobs() {
-        viewModelScope.launch {
+        // Drop any in-flight load so an older (slower) response can't overwrite newer results.
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
 
             val result = apiService.searchJobs(
@@ -192,11 +198,19 @@ class JobListViewModel(
     }
 
     fun updateSearchQuery(query: String) {
+        if (query == _uiState.value.searchQuery) return
         _uiState.update { it.copy(searchQuery = query) }
+        // Clearing the box restores the unfiltered list right away; typing is debounced.
+        if (query.isBlank()) searchDebouncer.submitNow(query) else searchDebouncer.submit(query)
+    }
+
+    /** Run the current search immediately (keyboard Search action). */
+    fun submitSearch() {
+        searchDebouncer.submitNow(_uiState.value.searchQuery)
     }
 
     fun search() {
-        loadJobs()
+        submitSearch()
     }
 
     fun toggleRemoteFilter() {
