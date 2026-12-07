@@ -23,10 +23,7 @@ object SupabaseClientProvider {
     }
 
     private fun createClient(context: Context): SupabaseClient {
-        // TODO: Add these to your strings.xml or BuildConfig:
-        // <string name="supabase_url">YOUR_SUPABASE_URL</string>
-        // <string name="supabase_anon_key">YOUR_SUPABASE_ANON_KEY</string>
-
+        // supabase_url and supabase_anon_key are defined in res/values/strings.xml.
         val supabaseUrl = try {
             context.getString(com.kreativekoala.elevatecareers.R.string.supabase_url)
         } catch (e: Exception) {
