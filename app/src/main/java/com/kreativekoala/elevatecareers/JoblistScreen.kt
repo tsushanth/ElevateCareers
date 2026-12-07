@@ -231,9 +231,7 @@ fun JobListScreen(
 
                             Button(onClick = {
                                 searchQuery = ""
-                                viewModel.updateSearchQuery("")
-                                viewModel.toggleRemoteFilter()
-                                viewModel.selectEmploymentType(null)
+                                viewModel.clearFilters()
                             }) {
                                 Text(stringResource(R.string.clear_filters))
                             }

@@ -21,7 +21,11 @@ data class JobListUiState(
     val selectedEmploymentType: String? = null,
     val userPreferences: JobPreferences? = null,
     val isPersonalized: Boolean = false
-)
+) {
+    /** All user-facing filters reset: no search text, Remote off, no job type. */
+    fun withFiltersCleared(): JobListUiState =
+        copy(searchQuery = "", isRemoteOnly = false, selectedEmploymentType = null)
+}
 
 class JobListViewModel(
     private val supabaseClient: SupabaseClient
@@ -206,6 +210,12 @@ class JobListViewModel(
 
     fun selectEmploymentType(type: String?) {
         _uiState.update { it.copy(selectedEmploymentType = type) }
+        loadJobs()
+    }
+
+    /** Reset search, Remote and job type in one update, then load once. */
+    fun clearFilters() {
+        _uiState.update { it.withFiltersCleared() }
         loadJobs()
     }
 
