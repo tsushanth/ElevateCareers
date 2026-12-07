@@ -20,8 +20,8 @@ import kotlin.time.Duration.Companion.seconds
  */
 object SupabaseService {
 
-    private const val SUPABASE_URL = "https://uuntgvccvepqhfaupjqa.supabase.co" // TODO: Replace with your Supabase URL
-    private const val SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV1bnRndmNjdmVwcWhmYXVwanFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEwNzE3NzQsImV4cCI6MjA3NjY0Nzc3NH0.NiYjN9ZdtRhcoZyxVQh8qzgyAOHnowVC4JSeOs-Y9XA" // TODO: Replace with your anon key
+    private const val SUPABASE_URL = "https://uuntgvccvepqhfaupjqa.supabase.co"
+    private const val SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV1bnRndmNjdmVwcWhmYXVwanFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEwNzE3NzQsImV4cCI6MjA3NjY0Nzc3NH0.NiYjN9ZdtRhcoZyxVQh8qzgyAOHnowVC4JSeOs-Y9XA"
 
     val client: SupabaseClient = createSupabaseClient(
         supabaseUrl = SUPABASE_URL,
@@ -74,20 +74,6 @@ object SupabaseService {
                     this.provider = Google
                 }
                 Result.success(Unit)
-            } catch (e: Exception) {
-                Result.failure(e)
-            }
-        }
-    }
-
-    suspend fun signInWithLinkedIn(accessToken: String): Result<Unit> {
-        return withContext(Dispatchers.IO) {
-            try {
-                // LinkedIn OAuth implementation
-                // Note: This requires custom provider setup in Supabase
-                // For now, we'll use a placeholder
-                // TODO: Implement LinkedIn provider
-                Result.failure(Exception("LinkedIn auth not yet implemented"))
             } catch (e: Exception) {
                 Result.failure(e)
             }
