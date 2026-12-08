@@ -5,6 +5,7 @@ import android.webkit.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
@@ -35,6 +36,7 @@ fun JobApplicationScreen(
     var loadingProgress by remember { mutableIntStateOf(0) }
     var pageTitle by remember { mutableStateOf("") }
     var showVoiceDialog by remember { mutableStateOf(false) }
+    var showAutofillInfo by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
         viewModel.loadAutofillData()
@@ -73,7 +75,7 @@ fun JobApplicationScreen(
         },
         floatingActionButton = {
             // Voice input button - shows when there are unfilled fields
-            if (uiState.unfilledFields.isNotEmpty() && !uiState.isAutoFilling) {
+            if (uiState.autofillData != null && uiState.unfilledFields.isNotEmpty() && !uiState.isAutoFilling) {
                 ExtendedFloatingActionButton(
                     onClick = { showVoiceDialog = true },
                     icon = { Icon(androidx.compose.material.icons.Icons.Default.Mic, stringResource(R.string.voice)) },
@@ -95,45 +97,49 @@ fun JobApplicationScreen(
                     )
                 }
 
-                uiState.error != null -> {
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(32.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = stringResource(R.string.failed_load_autofill),
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = uiState.error ?: "",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Button(onClick = { viewModel.loadAutofillData() }) {
-                            Text(stringResource(R.string.retry))
-                        }
-                    }
-                }
-
-                uiState.autofillData != null -> {
+                uiState.autofillData != null || uiState.autofillUnavailable -> {
                     JobApplicationWebView(
                         url = job.applyUrl,
-                        autofillData = uiState.autofillData!!,
                         onWebViewCreated = { webView = it },
                         onProgressChanged = { loadingProgress = it },
                         onTitleChanged = { pageTitle = it },
                         onPageFinished = { view ->
-                            // Auto-fill the form when page loads
-                            viewModel.injectAutofill(view, job.applyUrl)
+                            // Auto-fill the form when page loads (no-op without autofill data)
+                            if (uiState.autofillData != null) {
+                                viewModel.injectAutofill(view, job.applyUrl)
+                            }
                         },
                         onUnfilledFieldsDetected = { fields ->
                             viewModel.setUnfilledFields(fields)
                         }
                     )
+                }
+            }
+
+            // Guests (or failed profile loads) still see the page; tell them autofill needs a profile
+            if (uiState.autofillUnavailable && showAutofillInfo) {
+                Card(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(16.dp)
+                        .fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier.padding(start = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.autofill_requires_sign_in),
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(onClick = { showAutofillInfo = false }) {
+                            Icon(Icons.Default.Close, stringResource(R.string.dismiss))
+                        }
+                    }
                 }
             }
 
@@ -182,7 +188,6 @@ fun JobApplicationScreen(
 @Composable
 fun JobApplicationWebView(
     url: String,
-    autofillData: com.kreativekoala.elevatecareers.data.AutofillData,
     onWebViewCreated: (WebView) -> Unit,
     onProgressChanged: (Int) -> Unit,
     onTitleChanged: (String) -> Unit,
