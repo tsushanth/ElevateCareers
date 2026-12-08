@@ -18,8 +18,15 @@ data class JobApplicationUiState(
     val isAutoFilling: Boolean = false,
     val autofillData: AutofillData? = null,
     val unfilledFields: List<String> = emptyList(),
-    val error: String? = null
-)
+    val error: String? = null,
+    // True when autofill data could not be loaded (e.g. signed-out guest). The apply page still loads, just without autofill.
+    val autofillUnavailable: Boolean = false
+) {
+    fun withAutofillResult(result: Result<AutofillData>): JobApplicationUiState = result.fold(
+        onSuccess = { data -> copy(isLoading = false, autofillData = data, autofillUnavailable = false, error = null) },
+        onFailure = { copy(isLoading = false, autofillData = null, autofillUnavailable = true, error = null) }
+    )
+}
 
 class JobApplicationViewModel(
     private val supabaseClient: SupabaseClient
@@ -40,26 +47,10 @@ class JobApplicationViewModel(
 
             val result = profileDataManager.getAutofillData()
 
+            _uiState.update { it.withAutofillResult(result) }
             result.fold(
-                onSuccess = { data ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            autofillData = data,
-                            error = null
-                        )
-                    }
-                    Log.d(TAG, "✅ Autofill data loaded: ${data.fullName}")
-                },
-                onFailure = { error ->
-                    _uiState.update {
-                        it.copy(
-                            isLoading = false,
-                            error = error.message ?: "Failed to load data"
-                        )
-                    }
-                    Log.e(TAG, "❌ Failed to load autofill data", error)
-                }
+                onSuccess = { data -> Log.d(TAG, "✅ Autofill data loaded: ${data.fullName}") },
+                onFailure = { error -> Log.w(TAG, "Autofill unavailable, loading page without it", error) }
             )
         }
     }

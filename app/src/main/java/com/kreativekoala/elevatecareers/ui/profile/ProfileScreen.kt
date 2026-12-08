@@ -1,6 +1,9 @@
 package com.kreativekoala.elevatecareers.ui.profile
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -20,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kreativekoala.elevatecareers.R
 import java.io.InputStream
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -32,6 +36,7 @@ fun ProfileScreen(
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
 
     // File picker for resume
     val filePickerLauncher = rememberLauncherForActivityResult(
@@ -92,7 +97,24 @@ fun ProfileScreen(
                             resumes = uiState.resumes,
                             onUploadClick = { filePickerLauncher.launch("application/pdf") },
                             onViewClick = {
-                                // TODO: Open resume URL
+                                coroutineScope.launch {
+                                    val url = viewModel.getResumeUrl()
+                                    val opened = url != null && try {
+                                        context.startActivity(
+                                            Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                        )
+                                        true
+                                    } catch (e: ActivityNotFoundException) {
+                                        false
+                                    }
+                                    if (!opened) {
+                                        Toast.makeText(
+                                            context,
+                                            context.getString(R.string.an_error_occurred),
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
                             },
                             onDeleteClick = { viewModel.deleteResume() }
                         )

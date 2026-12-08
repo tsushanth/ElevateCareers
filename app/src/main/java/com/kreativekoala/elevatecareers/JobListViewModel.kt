@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job as CoroutineJob
 
 data class JobListUiState(
     val jobs: List<Job> = emptyList(),
@@ -24,7 +25,11 @@ data class JobListUiState(
     val nextOffset: Int = 0,
     val hasMore: Boolean = false,
     val isLoadingMore: Boolean = false
-)
+) {
+    /** All user-facing filters reset: no search text, Remote off, no job type. */
+    fun withFiltersCleared(): JobListUiState =
+        copy(searchQuery = "", isRemoteOnly = false, selectedEmploymentType = null)
+}
 
 /** Pure paging helpers, kept outside the ViewModel so they can be unit-tested. */
 object JobPaging {
@@ -53,6 +58,8 @@ class JobListViewModel(
     // Bumped by every first-page load so stale responses are discarded.
     private var requestGeneration = 0
     private var loadedFilters = JobListUiState()
+    private var loadJob: CoroutineJob? = null
+    private val searchDebouncer = SearchDebouncer(viewModelScope) { loadJobs() }
 
     companion object {
         private const val TAG = "JobListViewModel"
@@ -99,7 +106,9 @@ class JobListViewModel(
         val generation = ++requestGeneration
         val filters = _uiState.value
         loadedFilters = filters
-        viewModelScope.launch {
+        // Drop any in-flight load so an older (slower) response can't overwrite newer results.
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, isLoadingMore = false, error = null) }
 
             val result = fetchPage(filters, offset = 0)
@@ -262,11 +271,19 @@ class JobListViewModel(
     }
 
     fun updateSearchQuery(query: String) {
+        if (query == _uiState.value.searchQuery) return
         _uiState.update { it.copy(searchQuery = query) }
+        // Clearing the box restores the unfiltered list right away; typing is debounced.
+        if (query.isBlank()) searchDebouncer.submitNow(query) else searchDebouncer.submit(query)
+    }
+
+    /** Run the current search immediately (keyboard Search action). */
+    fun submitSearch() {
+        searchDebouncer.submitNow(_uiState.value.searchQuery)
     }
 
     fun search() {
-        loadJobs()
+        submitSearch()
     }
 
     fun toggleRemoteFilter() {
@@ -276,6 +293,12 @@ class JobListViewModel(
 
     fun selectEmploymentType(type: String?) {
         _uiState.update { it.copy(selectedEmploymentType = type) }
+        loadJobs()
+    }
+
+    /** Reset search, Remote and job type in one update, then load once. */
+    fun clearFilters() {
+        _uiState.update { it.withFiltersCleared() }
         loadJobs()
     }
 
