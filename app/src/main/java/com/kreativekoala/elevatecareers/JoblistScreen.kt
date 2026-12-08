@@ -258,6 +258,18 @@ fun JobListScreen(
                             )
                             HorizontalDivider()
                         }
+                        if (uiState.hasMore) {
+                            // Footer becomes visible at the end of the list: fetch the next page.
+                            item(key = "load_more_footer") {
+                                LaunchedEffect(uiState.jobs.size) { viewModel.loadMore() }
+                                Box(
+                                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                                }
+                            }
+                        }
                     }
                 }
             }
