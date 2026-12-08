@@ -112,6 +112,7 @@
 
     <!-- Job Application Screen -->
     <string name="failed_load_autofill">Failed to load autofill data</string>
+    <string name="autofill_requires_sign_in">Sign in and complete your profile to autofill applications.</string>
     <string name="auto_filling_application">Auto-filling application…</string>
     <string name="fill_with_voice">Fill with Voice (%d)</string>
     <string name="voice">Voice</string>

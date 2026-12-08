@@ -43,4 +43,13 @@ class JobRouteTest {
         assertNotNull(back)
         assertEquals(j, back)
     }
+
+    @Test fun reEncodingTheDetailJobForTheApplicationRouteKeepsTheSameJob() {
+        // list -> job_detail -> job_application: the detail screen re-encodes the job it decoded
+        val j = job("100% remote C++ dev").copy(skills = listOf("kotlin"))
+        val detailArg = JobRoute.encode(j)
+        val applicationArg = JobRoute.encode(JobRoute.decode(detailArg)!!)
+        assertEquals(detailArg, applicationArg)
+        assertEquals(j, JobRoute.decode(applicationArg))
+    }
 }

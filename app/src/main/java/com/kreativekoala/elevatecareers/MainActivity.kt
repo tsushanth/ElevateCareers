@@ -280,8 +280,8 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
             JobListScreen(
                 viewModel = viewModel,
                 onJobClick = { job ->
-                    // ⭐ Navigate to in-app application screen instead of browser
-                    navController.navigate("job_application/${JobRoute.encode(job)}")
+                    // Show the job overview first; it links on to the in-app application screen
+                    navController.navigate("job_detail/${JobRoute.encode(job)}")
                 },
                 onNavigateToSettings = {
                     navController.navigate("settings")
@@ -328,7 +328,8 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
 
             JobDetailScreen(
                 job = job,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = { navController.popBackStack() },
+                onApplyClick = { navController.navigate("job_application/${JobRoute.encode(it)}") }
             )
         }
 
