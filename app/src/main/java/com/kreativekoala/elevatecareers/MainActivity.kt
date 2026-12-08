@@ -149,14 +149,11 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
     val profileViewModel: ProfileViewModel = viewModel()
     val authState by authViewModel.uiState.collectAsState()
 
-    val hasCompletedOnboarding = remember {
-        OnboardingManager.isOnboardingComplete(context)
-    }
-
-    val startDestination = if (hasCompletedOnboarding) {
-        "job_list"
-    } else {
-        "sign_in"
+    val startDestination = remember {
+        OnboardingManager.startDestination(
+            onboardingComplete = OnboardingManager.isOnboardingComplete(context),
+            guestMode = OnboardingManager.hasChosenGuestMode(context)
+        )
     }
 
     NavHost(
@@ -171,6 +168,7 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
             SignInScreen(
                 viewModel = authViewModel,
                 onSignInSuccess = {
+                    OnboardingManager.clearGuestMode(context)
                     navController.navigate("onboarding") {
                         popUpTo("sign_in") { inclusive = true }
                     }
@@ -179,6 +177,7 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
                     navController.navigate("sign_up")
                 },
                 onProceedWithoutSignIn = {
+                    OnboardingManager.markGuestMode(context)
                     navController.navigate("job_list") {
                         popUpTo("sign_in") { inclusive = true }
                     }
@@ -190,6 +189,7 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
             SignUpScreen(
                 viewModel = authViewModel,
                 onSignUpSuccess = {
+                    OnboardingManager.clearGuestMode(context)
                     navController.navigate("onboarding") {
                         popUpTo("sign_up") { inclusive = true }
                     }
