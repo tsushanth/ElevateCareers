@@ -91,6 +91,7 @@
     <string name="try_adjusting_search">Try adjusting your search or filters</string>
     <string name="clear_filters">Clear Filters</string>
     <string name="promoted">Promoted</string>
+    <string name="skills_match">%1$d of %2$d skills match</string>
     <string name="company_logo">%s logo</string>
 
     <!-- Job Detail Screen -->

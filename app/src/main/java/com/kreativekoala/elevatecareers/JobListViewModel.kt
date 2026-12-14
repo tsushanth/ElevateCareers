@@ -45,6 +45,18 @@ object JobPaging {
     }
 }
 
+/**
+ * How many of [job]'s skills (case-insensitive, de-duplicated) appear in the user's saved skills,
+ * as (matched, total). Null when either list is empty or nothing matches, so no line is shown.
+ */
+fun skillsMatch(job: Job, prefs: JobPreferences?): Pair<Int, Int>? {
+    val userSkills = prefs?.skills.orEmpty().mapNotNullTo(HashSet()) { s -> s.trim().lowercase().ifEmpty { null } }
+    val jobSkills = job.skills.mapNotNull { s -> s.trim().lowercase().ifEmpty { null } }.distinct()
+    if (userSkills.isEmpty() || jobSkills.isEmpty()) return null
+    val matched = jobSkills.count { it in userSkills }
+    return if (matched == 0) null else matched to jobSkills.size
+}
+
 class JobListViewModel(
     private val supabaseClient: SupabaseClient
 ) : ViewModel() {

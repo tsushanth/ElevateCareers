@@ -89,6 +89,7 @@
     <string name="try_adjusting_search">Tente ajustar sua pesquisa ou filtros</string>
     <string name="clear_filters">Limpar filtros</string>
     <string name="promoted">Promovido</string>
+    <string name="skills_match">%1$d de %2$d habilidades correspondem</string>
     <string name="company_logo">Logo da %s</string>
 
     <!-- Job Detail Screen -->

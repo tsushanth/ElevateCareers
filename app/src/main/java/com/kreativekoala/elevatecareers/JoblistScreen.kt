@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.kreativekoala.elevatecareers.R
+import com.kreativekoala.elevatecareers.data.JobPreferences
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -254,6 +255,7 @@ fun JobListScreen(
                         items(uiState.jobs) { job ->
                             JobCard(
                                 job = job,
+                                userPreferences = uiState.userPreferences,
                                 onClick = { onJobClick(job) }
                             )
                             HorizontalDivider()
@@ -281,7 +283,8 @@ fun JobListScreen(
 fun JobCard(
     job: Job,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    userPreferences: JobPreferences? = null
 ) {
     Card(
         modifier = modifier
@@ -362,6 +365,16 @@ fun JobCard(
                         text = salary,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                // Skills match (signed-in users with saved skills only)
+                skillsMatch(job, userPreferences)?.let { (matched, total) ->
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.skills_match, matched, total),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
 
