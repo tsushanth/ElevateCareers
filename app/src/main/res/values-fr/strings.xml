@@ -18,6 +18,7 @@
     <string name="edit">Modifier</string>
     <string name="delete">Supprimer</string>
     <string name="share">Partager</string>
+    <string name="job_share_text">%1$s chez %2$s</string>
     <string name="view">Voir</string>
     <string name="download">T\u00E9l\u00E9charger</string>
     <string name="next">Suivant</string>

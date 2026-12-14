@@ -18,6 +18,7 @@
     <string name="edit">\u7F16\u8F91</string>
     <string name="delete">\u5220\u9664</string>
     <string name="share">\u5206\u4EAB</string>
+    <string name="job_share_text">%2$s\u7684%1$s</string>
     <string name="view">\u67E5\u770B</string>
     <string name="download">\u4E0B\u8F7D</string>
     <string name="next">\u4E0B\u4E00\u6B65</string>

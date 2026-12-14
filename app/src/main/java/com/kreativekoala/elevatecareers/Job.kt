@@ -106,6 +106,16 @@ fun Job.getTimeAgo(): String {
     }
 }
 
+/**
+ * Text for the system share sheet. [headlineFormat] is the localized `job_share_text`
+ * template (%1$s = title, %2$s = company). A blank apply URL is left out.
+ */
+fun Job.shareText(headlineFormat: String = "%1\$s at %2\$s"): String {
+    val headline = headlineFormat.format(title.trim(), companyName.trim())
+    val url = applyUrl.trim()
+    return if (url.isEmpty()) headline else "$headline\n$url"
+}
+
 fun Job.getCompanyLogoUrl(): String {
     return "https://ui-avatars.com/api/?name=${companyName}&size=200&background=random&bold=true"
 }
