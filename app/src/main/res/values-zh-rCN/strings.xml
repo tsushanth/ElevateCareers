@@ -96,7 +96,7 @@
     <!-- Job Detail Screen -->
     <string name="about_the_job">\u5173\u4E8E\u8FD9\u4E2A\u804C\u4F4D</string>
     <string name="job_location_time_ago">%1$s \u00B7 %2$s</string>
-    <string name="promoted_by_hirer">\u7531\u62DB\u8058\u65B9\u63A8\u5E7F \u00B7 \u56DE\u590D\u5728LinkedIn\u5916\u7BA1\u7406</string>
+    <string name="promoted_by_hirer">\u7531\u62DB\u8058\u65B9\u63A8\u5E7F</string>
     <string name="remote_check">\u2713 \u8FDC\u7A0B</string>
     <string name="type_check">\u2713 %s</string>
     <string name="location_not_specified">\u672A\u6307\u5B9A\u5730\u70B9</string>
