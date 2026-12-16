@@ -18,6 +18,7 @@
     <string name="edit">Bearbeiten</string>
     <string name="delete">L\u00F6schen</string>
     <string name="share">Teilen</string>
+    <string name="job_share_text">%1$s bei %2$s</string>
     <string name="view">Ansehen</string>
     <string name="download">Herunterladen</string>
     <string name="next">Weiter</string>

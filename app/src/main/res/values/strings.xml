@@ -20,6 +20,7 @@
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
     <string name="share">Share</string>
+    <string name="job_share_text">%1$s at %2$s</string>
     <string name="view">View</string>
     <string name="download">Download</string>
     <string name="next">Next</string>
