@@ -89,6 +89,7 @@
     <string name="try_adjusting_search">\u8BF7\u5C1D\u8BD5\u8C03\u6574\u641C\u7D22\u6761\u4EF6\u6216\u7B5B\u9009</string>
     <string name="clear_filters">\u6E05\u9664\u7B5B\u9009</string>
     <string name="promoted">\u63A8\u5E7F</string>
+    <string name="skills_match">%2$d \u9879\u6280\u80FD\u4E2D\u6709 %1$d \u9879\u5339\u914D</string>
     <string name="company_logo">%s\u5FBD\u6807</string>
 
     <!-- Job Detail Screen -->

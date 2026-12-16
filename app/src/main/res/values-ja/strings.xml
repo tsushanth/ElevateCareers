@@ -89,6 +89,7 @@
     <string name="try_adjusting_search">\u691C\u7D22\u6761\u4EF6\u3084\u30D5\u30A3\u30EB\u30BF\u30FC\u3092\u8ABF\u6574\u3057\u3066\u307F\u3066\u304F\u3060\u3055\u3044</string>
     <string name="clear_filters">\u30D5\u30A3\u30EB\u30BF\u30FC\u3092\u30AF\u30EA\u30A2</string>
     <string name="promoted">\u30D7\u30ED\u30E2\u30FC\u30B7\u30E7\u30F3</string>
+    <string name="skills_match">%2$d\u4EF6\u4E2D%1$d\u4EF6\u306E\u30B9\u30AD\u30EB\u304C\u4E00\u81F4</string>
     <string name="company_logo">%s\u306E\u30ED\u30B4</string>
 
     <!-- Job Detail Screen -->
