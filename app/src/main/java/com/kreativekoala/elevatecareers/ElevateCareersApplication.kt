@@ -11,6 +11,8 @@ class ElevateCareersApplication : Application() {
         // reports are rejected harmlessly until then). Keys ship in apps: they are identifiers, not secrets.
         val versionName = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "unknown" } catch (_: Exception) { "unknown" }
         FailureReporter.init(this, "elevatecareers", REPORTER_KEY, versionName)
+        // "Enjoying Elevate Careers?" Yes/No (RatingKit-Android :enjoy). Feedback for us only.
+        EnjoyPrompt.init(this)
         if (FirebaseApp.getApps(this).isEmpty()) {
             val app = FirebaseApp.initializeApp(this)
             Log.d("FirebaseInit", "initialized=${app != null}")
