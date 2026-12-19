@@ -31,8 +31,8 @@ android {
         applicationId = "com.kreativekoala.elevatecareers"
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "3.0.3"
+        versionCode = 10
+        versionName = "3.0.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -84,6 +84,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":enjoy"))
     // Core Android
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

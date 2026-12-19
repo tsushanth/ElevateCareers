@@ -22,3 +22,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "Elevate Careers"
 include(":app")
+
+// RatingKit-Android: :enjoy ("Enjoying <App>?") compiles against :ratingkit, so both are included.
+include(":ratingkit")
+project(":ratingkit").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/RatingKit-Android/ratingkit")
+include(":enjoy")
+project(":enjoy").projectDir = file("/Users/sushanthtiruvaipati/Documents/GitHub/RatingKit-Android/enjoy")
