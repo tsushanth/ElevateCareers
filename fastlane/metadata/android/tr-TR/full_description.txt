@@ -1,0 +1,8 @@
+ElevateCareers'ın yerini SimplyApply aldı.
+
+Bu uygulama artık geliştirilmiyor. İş arama uygulamamız artık yeni bir adla, SimplyApply olarak devam ediyor: iş arama ve filtreler, kısa liste oluşturma, takip hatırlatıcılarıyla başvuru takibi ve bildirimli kayıtlı aramalar.
+
+SimplyApply'ı Google Play'den edinin:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Lütfen dikkat: LinkedIn ile oturum açma, yapay zekâ destekli özgeçmiş oluşturucu ve profil senkronizasyonu gibi bazı ElevateCareers özellikleri artık çalışmayabilir; bu uygulamadaki hesaplar ve kayıtlı veriler SimplyApply'a aktarılmaz. SimplyApply'da yeni bir hesap oluşturabilirsiniz.

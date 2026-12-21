@@ -1,0 +1,8 @@
+Az ElevateCareers alkalmazást a SimplyApply váltotta fel.
+
+Ezt az alkalmazást már nem fejlesztjük. Álláskereső alkalmazásunk mostantól új néven, SimplyApply néven érhető el: álláskeresés szűrőkkel, kedvencek listája, jelentkezéskövető emlékeztetőkkel, valamint mentett keresések értesítésekkel.
+
+Töltse le a SimplyApply alkalmazást a Google Playről:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Figyelem: az ElevateCareers egyes funkciói, például a LinkedIn-bejelentkezés, az MI-alapú önéletrajz-készítő és a profilszinkronizálás, előfordulhat, hogy már nem működnek, és az alkalmazásban lévő fiókok és mentett adatok nem kerülnek át a SimplyApply alkalmazásba. A SimplyApply alkalmazásban új fiókot hozhat létre.

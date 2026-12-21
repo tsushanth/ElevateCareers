@@ -1,0 +1,8 @@
+Pinalitan na ng SimplyApply ang ElevateCareers.
+
+Hindi na dine-develop ang app na ito. Ang aming app sa paghahanap ng trabaho ay may bago nang pangalan, SimplyApply, na may paghahanap ng trabaho at mga filter, shortlisting, application tracker na may mga paalala para sa follow-up, at mga naka-save na paghahanap na may mga alerto.
+
+Kunin ang SimplyApply sa Google Play:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Pakitandaan: maaaring hindi na gumana ang ilang feature ng ElevateCareers, gaya ng pag-sign in gamit ang LinkedIn, ang AI resume builder at ang pag-sync ng profile, at hindi nalilipat sa SimplyApply ang mga account at naka-save na data sa app na ito. Maaari kang gumawa ng bagong account sa SimplyApply.
