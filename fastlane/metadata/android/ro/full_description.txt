@@ -1,0 +1,8 @@
+ElevateCareers a fost înlocuită de SimplyApply.
+
+Această aplicație nu mai este dezvoltată. Aplicația noastră de căutare a unui loc de muncă are acum un nume nou, SimplyApply, cu căutare de joburi și filtre, listă de favorite, un tracker de aplicări cu mementouri pentru follow-up și căutări salvate cu alerte.
+
+Descarcă SimplyApply de pe Google Play:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Reține: unele funcții ElevateCareers, cum ar fi conectarea cu LinkedIn, generatorul de CV cu AI și sincronizarea profilului, s-ar putea să nu mai funcționeze, iar conturile și datele salvate în această aplicație nu se transferă în SimplyApply. Poți crea un cont nou în SimplyApply.

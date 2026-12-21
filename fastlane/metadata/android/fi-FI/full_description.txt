@@ -1,0 +1,8 @@
+ElevateCareers on korvattu SimplyApplyllä.
+
+Tätä sovellusta ei enää kehitetä. Työnhakusovelluksemme toimii nyt uudella nimellä, SimplyApply, ja siinä on työpaikkahaku suodattimineen, suosikkilista, hakemusten seuranta muistutuksineen sekä tallennetut haut ilmoituksineen.
+
+Lataa SimplyApply Google Playsta:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Huomaa: jotkin ElevateCareersin ominaisuudet, kuten LinkedIn-kirjautuminen, tekoälypohjainen ansioluettelon laatija ja profiilin synkronointi, eivät välttämättä enää toimi, eikä tämän sovelluksen tilejä ja tallennettuja tietoja siirretä SimplyApplyhin. Voit luoda SimplyApplyssa uuden tilin.

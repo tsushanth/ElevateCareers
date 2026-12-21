@@ -1,0 +1,8 @@
+ElevateCareers đã được thay thế bằng SimplyApply.
+
+Ứng dụng này không còn được phát triển. Ứng dụng tìm việc của chúng tôi giờ đã có tên mới là SimplyApply, với tính năng tìm việc và bộ lọc, danh sách việc làm đã chọn, theo dõi hồ sơ ứng tuyển kèm lời nhắc theo dõi, và lưu tìm kiếm kèm thông báo.
+
+Tải SimplyApply trên Google Play:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Xin lưu ý: một số tính năng của ElevateCareers, như đăng nhập bằng LinkedIn, công cụ tạo CV bằng AI và đồng bộ hồ sơ, có thể không còn hoạt động, và tài khoản cũng như dữ liệu đã lưu trong ứng dụng này sẽ không được chuyển sang SimplyApply. Bạn có thể tạo tài khoản mới trong SimplyApply.

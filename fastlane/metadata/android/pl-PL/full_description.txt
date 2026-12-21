@@ -1,0 +1,8 @@
+ElevateCareers zastąpiła aplikacja SimplyApply.
+
+Ta aplikacja nie jest już rozwijana. Nasza aplikacja do szukania pracy ma teraz nową nazwę, SimplyApply, i oferuje wyszukiwanie ofert z filtrami, listę wybranych ofert, śledzenie aplikacji z przypomnieniami o kolejnych krokach oraz zapisane wyszukiwania z powiadomieniami.
+
+Pobierz SimplyApply z Google Play:
+https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply
+
+Uwaga: niektóre funkcje ElevateCareers, takie jak logowanie przez LinkedIn, kreator CV z AI i synchronizacja profilu, mogą już nie działać, a konta i zapisane dane z tej aplikacji nie są przenoszone do SimplyApply. Możesz utworzyć nowe konto w SimplyApply.
