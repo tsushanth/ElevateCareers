@@ -31,8 +31,8 @@ android {
         applicationId = "com.kreativekoala.elevatecareers"
         minSdk = 24
         targetSdk = 36
-        versionCode = 10
-        versionName = "3.0.6"
+        versionCode = 11
+        versionName = "3.0.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -141,7 +141,6 @@ dependencies {
     implementation("io.ktor:ktor-client-content-negotiation:2.3.7")
     implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.7")
     implementation("io.coil-kt:coil-compose:2.5.0")
-    implementation("com.google.android.gms:play-services-auth:20.7.0")
 
 
     implementation("io.github.jan-tennert.supabase:postgrest-kt:2.0.3")
@@ -156,8 +155,9 @@ dependencies {
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-auth")
 
-    // Google Sign-In
-    implementation("com.google.android.gms:play-services-auth:20.7.0")
+    // Google Sign-In. 21.x: SignInHubActivity started without its config extra finishes instead of crashing (20.7.0 threw
+    // a NullPointerException in onCreate: watcher crash 98e46c6e on 3.0.5). See SignInHubLaunchTest.
+    implementation("com.google.android.gms:play-services-auth:21.3.0")
 
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
