@@ -72,6 +72,9 @@ fun Job.getSalaryRange(): String? {
     return null
 }
 
+/** The "Promoted by the employer" line on the detail screen is only shown for promoted jobs. */
+fun Job.showsPromotedLabel(): Boolean = promoted
+
 fun Job.getLocationDisplay(): String {
     // The list API can pack several places into one city string ("Austin; New York City").
     val city = cities?.firstOrNull { it.isNotBlank() }?.substringBefore(';')?.trim()

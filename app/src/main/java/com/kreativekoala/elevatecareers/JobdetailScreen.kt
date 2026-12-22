@@ -112,13 +112,15 @@ fun JobDetailScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
+            if (job.showsPromotedLabel()) {
+                Spacer(modifier = Modifier.height(4.dp))
 
-            Text(
-                text = stringResource(R.string.promoted_by_hirer),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+                Text(
+                    text = stringResource(R.string.promoted_by_hirer),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
