@@ -277,6 +277,12 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
         composable("job_list") {
             // ⭐ Use ViewModelFactory to create JobListViewModel with SupabaseClient
             val viewModel: JobListViewModel = viewModel(factory = viewModelFactory)
+            // "Enjoying Elevate Careers?": the job list is the calm screen, 1.5 s after it shows (at most once per process).
+            val enjoyActivity = LocalContext.current as? android.app.Activity
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(1_500)
+                EnjoyPrompt.maybeShow(enjoyActivity, EnjoyPrompt.PLACEMENT_JOB_LIST)
+            }
             JobListScreen(
                 viewModel = viewModel,
                 onJobClick = { job ->
@@ -329,7 +335,11 @@ fun ElevateCareersApp(authViewModel: AuthViewModel) {
             JobDetailScreen(
                 job = job,
                 onBackClick = { navController.popBackStack() },
-                onApplyClick = { navController.navigate("job_application/${JobRoute.encode(it)}") }
+                onApplyClick = {
+                    // Opening a job's application is the success moment for "Enjoying Elevate Careers?" (never shows anything here).
+                    EnjoyPrompt.recordSuccess(context)
+                    navController.navigate("job_application/${JobRoute.encode(it)}")
+                }
             )
         }
 
